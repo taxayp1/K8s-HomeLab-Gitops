@@ -69,6 +69,13 @@ spec:
 
         minio:
           install: true
+          image:
+            repository: minio/minio
+            tag: RELEASE.2024-12-18T13-15-44Z
+          minioMc:
+            image:
+              repository: minio/mc
+              tag: RELEASE.2024-11-21T17-21-54Z
           persistence:
             size: 10Gi
           credentials:
@@ -113,13 +120,13 @@ spec:
     server: 'https://kubernetes.default.svc'
     namespace: gitlab
   ignoreDifferences:
-  - group: apps
-    kind: StatefulSet
-    name: gitlab-gitaly
-    namespace: gitlab
-    jsonPointers:
-      - /spec/volumeClaimTemplates/0/apiVersion
-      - /spec/volumeClaimTemplates/0/kind  
+    - group: apps
+      kind: StatefulSet
+      name: gitlab-gitaly
+      namespace: gitlab
+      jsonPointers:
+        - /spec/volumeClaimTemplates/0/apiVersion
+        - /spec/volumeClaimTemplates/0/kind
   syncPolicy:
     automated:
       prune: true
