@@ -71,8 +71,9 @@ spec:
           install: true
           image: "cgr.dev/chainguard/minio"
           imageTag: "latest"
-          mcImage: "cgr.dev/chainguard/minio-mc"
-          mcImageTag: "latest"
+          minioMc:
+           image: "cgr.dev/chainguard/minio-mc"
+           tag: "latest"
           persistence:
             size: 10Gi
           credentials:
