@@ -69,10 +69,10 @@ spec:
 
         minio:
           install: true
-          image: "quay.io/minio/minio"
-          imageTag: "RELEASE.2024-12-18T13-15-44Z"
-          mcImage: "quay.io/minio/mc"
-          mcImageTag: "RELEASE.2024-11-21T17-21-54Z"
+          image: "cgr.dev/chainguard/minio"
+          imageTag: "latest"
+          mcImage: "cgr.dev/chainguard/minio-mc"
+          mcImageTag: "latest"
           persistence:
             size: 10Gi
           credentials:
