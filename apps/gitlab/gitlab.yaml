@@ -69,9 +69,9 @@ spec:
 
         minio:
           install: true
-          image: "minio/minio"
+          image: "quay.io/minio/minio"
           imageTag: "RELEASE.2024-12-18T13-15-44Z"
-          mcImage: "minio/mc"
+          mcImage: "quay.io/minio/mc"
           mcImageTag: "RELEASE.2024-11-21T17-21-54Z"
           persistence:
             size: 10Gi
