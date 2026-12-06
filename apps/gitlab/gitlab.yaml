@@ -74,6 +74,11 @@ spec:
           minioMc:
            image: "bitnamilegacy/minio-client"
            tag: "2025.2.15-debian-12-r0"
+          command:
+            - /opt/bitnami/minio/bin/minio
+          securityContext:
+            runAsUser: 1001
+            fsGroup: 1001
           persistence:
             size: 10Gi
           credentials:
