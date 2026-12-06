@@ -69,11 +69,11 @@ spec:
 
         minio:
           install: true
-          image: "cgr.dev/chainguard/minio"
-          imageTag: "latest"
+          image: "bitnamilegacy/minio"
+          imageTag: "2025.2.18-debian-12-r0"
           minioMc:
-           image: "cgr.dev/chainguard/minio-mc"
-           tag: "latest"
+           image: "bitnamilegacy/minio-client"
+           tag: "2025.2.15-debian-12-r0"
           persistence:
             size: 10Gi
           credentials:
