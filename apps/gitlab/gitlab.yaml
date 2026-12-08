@@ -69,8 +69,8 @@ spec:
 
         minio:
           install: true
-          image: "bitnamilegacy/minio"
-          imageTag: "2025.2.18-debian-12-r0"
+          image: "ghcr.io/coollabsio/minio"
+          imageTag: "RELEASE.2025-04-22T22-12-26Z"
           minioMc:
            image: "bitnamilegacy/minio-client"
            tag: "2025.2.15-debian-12-r0"
