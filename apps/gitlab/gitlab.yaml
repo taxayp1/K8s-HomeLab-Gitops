@@ -68,12 +68,18 @@ spec:
           install: false
 
         minio:
-                  install: false
+                  install: true
+                  image: "pgsty/silo"
+                  imageTag: "latest"
                   minioMc:
-                    image: "bitnamilegacy/minio-client"
-                    tag: "2025.2.15-debian-12-r0"
+                    image: "pgsty/silo"
+                    tag: "latest"
+                  persistence:
+                    size: 10Gi
                   credentials:
                     secretName: gitlab-minio-secret
+                  accessKey: "minio"
+                  secretKey: "gldemo123"
         gitaly:
           persistence:
             size: 10Gi
