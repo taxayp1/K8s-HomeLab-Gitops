@@ -68,12 +68,15 @@ spec:
           install: false
 
         minio:
-          install: false
-          minioMc:
-           image: "pgsty/silo"
-           tag: "RELEASE.2026-11-12T00-00-00Z"
-          credentials:
-            secretName: gitlab-minio-secret
+              install: true
+              image: "ghcr.io/coollabsio/minio"
+              imageTag: "RELEASE.2025-04-22T22-12-26Z"
+              persistence:
+                size: 10Gi
+              credentials:
+                secretName: gitlab-minio-secret
+              accessKey: "minio"
+              secretKey: "gldemo123"
 
         gitaly:
           persistence:
