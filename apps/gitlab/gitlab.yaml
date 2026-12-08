@@ -47,7 +47,6 @@ spec:
             enabled: false
           minio:
             enabled: true
-            endpoint: http://gitlab-rustfs.gitlab.svc.cluster.local:9000
 
         certmanager:
           install: false
@@ -71,8 +70,8 @@ spec:
         minio:
           install: false
           minioMc:
-           image: "bitnamilegacy/minio-client"
-           tag: "2025.2.15-debian-12-r0"
+           image: "pgsty/silo"
+           tag: "RELEASE.2026-11-12T00-00-00Z"
           credentials:
             secretName: gitlab-minio-secret
 
