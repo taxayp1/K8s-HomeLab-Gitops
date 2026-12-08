@@ -68,7 +68,7 @@ spec:
           install: false
 
         minio:
-              install: true
+              install: false
               image: "ghcr.io/coollabsio/minio"
               imageTag: "RELEASE.2025-04-22T22-12-26Z"
               persistence:
