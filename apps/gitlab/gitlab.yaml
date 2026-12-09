@@ -70,10 +70,10 @@ spec:
         minio:
                   install: true
                   image: "pgsty/silo"
-                  imageTag: "latest"
+                  imageTag: "RELEASE.2026-11-12T00-00-00Z"
                   minioMc:
-                    image: "pgsty/silo"
-                    tag: "latest"
+                    image: "bitnamilegacy/minio-client"
+                    tag: "2025.2.15-debian-12-r0"
                   persistence:
                     size: 10Gi
                   credentials:
