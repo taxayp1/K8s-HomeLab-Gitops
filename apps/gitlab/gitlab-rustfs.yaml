@@ -1,0 +1,98 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: gitlab-rustfs-data
+  namespace: gitlab
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: longhorn
+  resources:
+    requests:
+      storage: 10Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gitlab-rustfs
+  namespace: gitlab
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: gitlab-rustfs
+  template:
+    metadata:
+      labels:
+        app: gitlab-rustfs
+    spec:
+      securityContext:
+        fsGroup: 10001
+      containers:
+        - name: rustfs
+          image: rustfs/rustfs:latest
+          args:
+            - /data
+          env:
+            - name: RUSTFS_ACCESS_KEY
+              value: "minio"
+            - name: RUSTFS_SECRET_KEY
+              value: "gldemo123"
+          ports:
+            - containerPort: 9000
+              name: api
+          volumeMounts:
+            - name: data
+              mountPath: /data
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: gitlab-rustfs-data
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gitlab-minio-svc
+  namespace: gitlab
+spec:
+  selector:
+    app: gitlab-rustfs
+  ports:
+    - name: api
+      port: 9000
+      targetPort: 9000
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: gitlab-rustfs-create-buckets
+  namespace: gitlab
+spec:
+  ttlSecondsAfterFinished: 300
+  template:
+    spec:
+      restartPolicy: OnFailure
+      containers:
+        - name: create-buckets
+          image: amazon/aws-cli:latest
+          env:
+            - name: AWS_ACCESS_KEY_ID
+              value: "minio"
+            - name: AWS_SECRET_ACCESS_KEY
+              value: "gldemo123"
+            - name: AWS_DEFAULT_REGION
+              value: "us-east-1"
+          command:
+            - /bin/sh
+            - -c
+            - |
+              until aws --endpoint-url http://gitlab-minio-svc.gitlab.svc.cluster.local:9000 s3 ls >/dev/null 2>&1; do
+                echo "Waiting for RustFS..."
+                sleep 2
+              done
+              for b in git-lfs gitlab-artifacts gitlab-uploads gitlab-packages gitlab-mr-diffs gitlab-terraform-state gitlab-ci-secure-files gitlab-pages registry gitlab-backups tmp; do
+                aws --endpoint-url http://gitlab-minio-svc.gitlab.svc.cluster.local:9000 s3 mb s3://$b 2>/dev/null || true
+              done
+              echo "All 11 GitLab buckets ready."

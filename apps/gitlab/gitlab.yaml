@@ -46,7 +46,7 @@ spec:
           kas:
             enabled: false
           minio:
-            enabled: true
+            enabled: false
 
         certmanager:
           install: false
@@ -68,18 +68,18 @@ spec:
           install: false
 
         minio:
-                  install: true
-                  image: "pgsty/silo"
-                  imageTag: "RELEASE.2026-11-12T00-00-00Z"
-                  minioMc:
-                    image: "bitnamilegacy/minio-client"
-                    tag: "2025.2.15-debian-12-r0"
-                  persistence:
-                    size: 10Gi
-                  credentials:
-                    secretName: gitlab-minio-secret
-                  accessKey: "minio"
-                  secretKey: "gldemo123"
+          install: true
+          image: "pgsty/silo"
+          imageTag: "RELEASE.2026-11-12T00-00-00Z"
+          minioMc:
+            image: "bitnamilegacy/minio-client"
+            tag: "2025.2.15-debian-12-r0"
+          persistence:
+            size: 10Gi
+          credentials:
+            secretName: gitlab-minio-secret
+          accessKey: "minio"
+          secretKey: "gldemo123"
         gitaly:
           persistence:
             size: 10Gi
