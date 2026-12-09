@@ -47,6 +47,53 @@ spec:
             enabled: false
           minio:
             enabled: false
+          appConfig:
+            object_store:
+              enabled: true
+              proxy_download: true
+              connection:
+                secret: gitlab-rustfs-conn
+                key: connection
+            lfs:
+              bucket: git-lfs
+              connection:
+                secret: gitlab-rustfs-conn
+                key: connection
+            artifacts:
+              bucket: gitlab-artifacts
+              connection:
+                secret: gitlab-rustfs-conn
+                key: connection
+            uploads:
+              bucket: gitlab-uploads
+              connection:
+                secret: gitlab-rustfs-conn
+                key: connection
+            packages:
+              bucket: gitlab-packages
+              connection:
+                secret: gitlab-rustfs-conn
+                key: connection
+            externalDiffs:
+              bucket: gitlab-mr-diffs
+            terraformState:
+              bucket: gitlab-terraform-state
+            ciSecureFiles:
+              bucket: gitlab-ci-secure-files
+            pages:
+              bucket: gitlab-pages
+            backups:
+              bucket: gitlab-backups
+              tmpBucket: tmp
+        gitlab:
+          toolbox:
+            backups:
+              objectStorage:
+                config:
+                  secret: gitlab-rustfs-conn
+                  key: connection
+        minio:
+          install: false
 
         certmanager:
           install: false
@@ -67,19 +114,7 @@ spec:
         redis:
           install: false
 
-        minio:
-          install: true
-          image: "pgsty/silo"
-          imageTag: "RELEASE.2026-11-12T00-00-00Z"
-          minioMc:
-            image: "bitnamilegacy/minio-client"
-            tag: "2025.2.15-debian-12-r0"
-          persistence:
-            size: 10Gi
-          credentials:
-            secretName: gitlab-minio-secret
-          accessKey: "minio"
-          secretKey: "gldemo123"
+
         gitaly:
           persistence:
             size: 10Gi
