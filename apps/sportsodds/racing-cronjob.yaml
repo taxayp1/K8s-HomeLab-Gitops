@@ -4,8 +4,8 @@ metadata:
   name: sportsodds-racing
   namespace: sportsodds
 spec:
-  schedule: "*/5 6-22 * * *"
-  suspend: true
+  schedule: "0 11-21 * * *"        # placeholder: hourly 11:00-21:00 (~660 credits/month)
+  suspend: true                     # keep true until the test run passes
   timeZone: "Australia/Brisbane"
   startingDeadlineSeconds: 120
   concurrencyPolicy: Forbid
@@ -13,8 +13,8 @@ spec:
   failedJobsHistoryLimit: 3
   jobTemplate:
     spec:
-      backoffLimit: 2
-      activeDeadlineSeconds: 120
+      backoffLimit: 0               # a retry would spend 2 more credits
+      activeDeadlineSeconds: 180
       template:
         spec:
           restartPolicy: Never
