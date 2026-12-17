@@ -5,7 +5,7 @@ metadata:
   namespace: sportsodds
 spec:
   schedule: "0 11-21 * * *"        # placeholder: hourly 11:00-21:00 (~660 credits/month)
-  suspend: true                     # keep true until the test run passes
+  suspend: false                     # keep true until the test run passes
   timeZone: "Australia/Brisbane"
   startingDeadlineSeconds: 120
   concurrencyPolicy: Forbid
