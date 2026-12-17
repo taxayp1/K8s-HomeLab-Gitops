@@ -85,13 +85,7 @@ spec:
             backups:
               bucket: gitlab-backups
               tmpBucket: tmp
-        gitlab:
-          toolbox:
-            backups:
-              objectStorage:
-                config:
-                  secret: gitlab-rustfs-conn
-                  key: connection
+
         minio:
           install: false
 
@@ -127,6 +121,12 @@ spec:
               cpu: "500m"
 
         gitlab:
+          toolbox:
+            backups:
+              objectStorage:
+                config:
+                  secret: gitlab-rustfs-conn
+                  key: connection
           webservice:
             minReplicas: 1
             maxReplicas: 1
