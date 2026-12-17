@@ -95,6 +95,10 @@ spec:
           install: false
         redis:
           install: false
+        registry:
+          hpa:
+            minReplicas: 1
+            maxReplicas: 1
 
 
         gitaly:
