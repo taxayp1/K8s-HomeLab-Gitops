@@ -56,24 +56,12 @@ spec:
                 key: connection
             lfs:
               bucket: git-lfs
-              connection:
-                secret: gitlab-rustfs-conn
-                key: connection
             artifacts:
               bucket: gitlab-artifacts
-              connection:
-                secret: gitlab-rustfs-conn
-                key: connection
             uploads:
               bucket: gitlab-uploads
-              connection:
-                secret: gitlab-rustfs-conn
-                key: connection
             packages:
               bucket: gitlab-packages
-              connection:
-                secret: gitlab-rustfs-conn
-                key: connection
             externalDiffs:
               bucket: gitlab-mr-diffs
             terraformState:
