@@ -4,7 +4,7 @@ metadata:
   name: sportsodds-racing
   namespace: sportsodds
 spec:
-  schedule: "0 11-21 * * *"        # placeholder: hourly 11:00-21:00 (~660 credits/month)
+  schedule: "0,30 11-20 * * *"        # placeholder: hourly 11:00-21:00 (~660 credits/month)
   suspend: false                     # keep true until the test run passes
   timeZone: "Australia/Brisbane"
   startingDeadlineSeconds: 120
