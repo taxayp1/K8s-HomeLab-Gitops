@@ -20,7 +20,7 @@ spec:
             - name: gitlab-registry-credentials
           containers:
             - name: sportsodds-fetch
-              image: registry.taxayp.com/taxayp/sportsodds:1cf3a565
+              image: registry.taxayp.com/taxayp/sportsodds:f492b695
               command: ["node", "cronFetch.js"]
               env:
                 - name: DATABASE_URL

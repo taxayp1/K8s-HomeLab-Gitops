@@ -21,7 +21,7 @@ spec:
         - name: gitlab-registry-credentials
       containers:
         - name: sportsodds
-          image: registry.taxayp.com/taxayp/sportsodds:1cf3a565
+          image: registry.taxayp.com/taxayp/sportsodds:f492b695
           ports:
             - containerPort: 3000
           env:
